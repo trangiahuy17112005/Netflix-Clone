@@ -1,4 +1,8 @@
-require('dotenv').config();
+try {
+  require("dotenv").config();
+} catch (error) {
+  // Keep local development working even if dotenv is not installed yet.
+}
 
 const cors = require("cors");
 const mongoose = require("mongoose");
