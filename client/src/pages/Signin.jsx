@@ -18,7 +18,7 @@ function Login() {
     try {
       await signInWithEmailAndPassword(firebaseAuth, email, password);
     } catch (error) {
-      console.log(error.code);
+      // login error handling
     }
   };
 

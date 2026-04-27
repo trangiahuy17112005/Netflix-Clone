@@ -12,6 +12,7 @@ export default function Player() {
         <div className="back">
           <BsArrowLeft onClick={() => navigate(-1)} />
         </div>
+        <video src="/video.mp4" autoPlay loop controls muted />
         <video src={video} autoPlay loop controls muted />
       </div>
     </Container>
