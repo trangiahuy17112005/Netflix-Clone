@@ -7,7 +7,10 @@ const userSchema = new mongoose.Schema({
     unique: true,
     max: 50,
   },
-  likedMovies: Array,
+  likedMovies: {
+    type: Array,
+    default: [],
+  },
 });
 
 module.exports = mongoose.model("users", userSchema);
