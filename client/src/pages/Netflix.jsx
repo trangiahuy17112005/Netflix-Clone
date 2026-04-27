@@ -1,5 +1,12 @@
 import React, { useState } from "react";
+import styled from "styled-components";
 import Navbar from "../components/Navbar";
+import backgroundImage from "../assets/home.jpg";
+import MovieLogo from "../assets/homeTitle.webp";
+import { FaPlay } from "react-icons/fa";
+import { AiOutlineInfoCircle } from "react-icons/ai";
+
+
 
 export default function Netflix() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -10,8 +17,97 @@ export default function Netflix() {
   };
 
   return (
-    <div>
+    <Container>
       <Navbar isScrolled={isScrolled} />
-    </div>
+      <div className="hero">
+        <img
+          src={backgroundImage}
+          alt="background"
+          className="background-image"
+        />
+        <div className="container">
+          <div className="logo">
+            <img src={MovieLogo} alt="Movie Logo" />
+          </div>
+          <div className="buttons flex">
+            <button className="flex j-center a-center">
+              <FaPlay /> Play
+            </button>
+            <button className="flex j-center a-center">
+              <AiOutlineInfoCircle /> More Info
+            </button>
+          </div>
+        </div>
+      </div>
+    </Container>
   );
 }
+
+const Container = styled.div`
+  background-color: black;
+  .hero {
+    position: relative;
+    height: 100vh;
+    .background-image {
+      width: 100%;
+      height: 100vh;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      filter: brightness(60%);
+    }
+    .container {
+      position: absolute;
+      left: 4rem;
+      bottom: 6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      max-width: 60%;
+      .logo {
+        img {
+          width: 45rem;
+          max-width: 100%;
+          height: auto;
+        }
+      }
+      .buttons {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+        button {
+          display: flex;
+          align-items: center;
+          gap: 0.8rem;
+          font-size: 1.05rem;
+          padding: 0.6rem 1.2rem;
+          border-radius: 0.25rem;
+          border: none;
+          cursor: pointer;
+          background-color: rgba(255, 255, 255, 0.95);
+          color: black;
+        }
+        .more {
+          background-color: rgba(109, 109, 110, 0.7);
+          color: white;
+        }
+      }
+    }
+  }
+
+  /* fallback button styles used elsewhere */
+  button {
+    font-size: 1.4rem;
+    gap: 1rem;
+    border-radius: 0.2rem;
+    padding: 0.5rem;
+    padding-left: 2rem;
+    padding-right: 2.4rem;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+`;
