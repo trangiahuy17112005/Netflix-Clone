@@ -11,6 +11,7 @@ export default function App() {
         <Route path="/signin" element={<Signin />} />
         <Route path="/login" element={<Signin />} />
         <Route path="/signup" element={<Signup />} />
+        <Route path="/player" element={<Player />} />
         <Route path="/" element={<Netflix />} />
       </Routes>
     </BrowserRouter>
