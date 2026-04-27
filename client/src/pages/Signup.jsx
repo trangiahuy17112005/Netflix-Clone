@@ -17,15 +17,24 @@ function Signup() {
     email: "",
     password: "",
   });
+  const [error, setError] = useState(null);
+  const [lastErrorCode, setLastErrorCode] = useState(null);
   const navigate = useNavigate();
 
   const handleSignIn = async () => {
     try {
+      setError(null);
+      setLastErrorCode(null);
       const { email, password } = formValues;
       await createUserWithEmailAndPassword(firebaseAuth, email, password);
       navigate("/");
-    } catch (error) {
-      console.log(error);
+    } catch (err) {
+      console.error(err);
+      const code = err?.code;
+      setLastErrorCode(code || null);
+      if (code === "auth/email-already-in-use") {
+        setError("This email is already registered. Please log in or use a different email.");
+      }
     }
   };
 
@@ -78,6 +87,27 @@ function Signup() {
               <button onClick={() => setShowPassword(true)}>Get Started</button>
             )}
           </div>
+
+          {error && (
+            <div style={{ color: "#ffb4b4", marginTop: "0.75rem" }}>
+              {error}
+              {lastErrorCode === "auth/email-already-in-use" && (
+                <button
+                  onClick={() => navigate("/login")}
+                  style={{
+                    marginLeft: "1rem",
+                    background: "transparent",
+                    border: "none",
+                    color: "#fff",
+                    textDecoration: "underline",
+                    cursor: "pointer",
+                  }}
+                >
+                </button>
+              )}
+            </div>
+          )}
+
           {showPassword && <button onClick={handleSignIn}>Sign Up</button>}
         </div>
       </div>
