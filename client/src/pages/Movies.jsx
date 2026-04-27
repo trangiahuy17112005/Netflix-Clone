@@ -29,6 +29,14 @@ function MoviePage() {
       dispatch(fetchMovies({ type: "movie" }));
     }
   }, [dispatch, genreType, genresLoaded]);
+    dispatch(getGenres());
+  }, [dispatch]);
+
+  useEffect(() => {
+    if (genresLoaded) {
+      dispatch(fetchMovies({ type: "movie" }));
+    }
+  }, [dispatch, genresLoaded]);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(firebaseAuth, (currentUser) => {

@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { getGenres, fetchMovies } from "../store/index.jsx";
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import styled from "styled-components";
 import { useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
@@ -32,6 +34,8 @@ export default function Netflix() {
         .catch((err) => console.error("fetchMovies error:", err));
     }
   }, [dispatch, genreType, genresLoaded, movies]);
+  }, [dispatch, genresLoaded, movies]);
+  const navigate = useNavigate();
 
   window.onscroll = () => {
     setIsScrolled(window.pageYOffset === 0 ? false : true);
