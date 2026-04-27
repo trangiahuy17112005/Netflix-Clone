@@ -1,6 +1,10 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { getGenres, fetchMovies } from "../store/index.jsx";
 import styled from "styled-components";
+import { useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
+import Slider from "../components/Slider";
 import backgroundImage from "../assets/home.jpg";
 import MovieLogo from "../assets/homeTitle.webp";
 import { FaPlay } from "react-icons/fa";
@@ -10,6 +14,23 @@ import { AiOutlineInfoCircle } from "react-icons/ai";
 
 export default function Netflix() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const dispatch = useDispatch();
+  const genresLoaded = useSelector((state) => state.netflix.genresLoaded);
+  const movies = useSelector((state) => state.netflix.movies);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    dispatch(getGenres());
+  }, [dispatch]);
+
+  useEffect(() => {
+    if (genresLoaded && (!movies || movies.length === 0)) {
+      dispatch(fetchMovies({ type: "movie" }))
+        .unwrap()
+        .then((payload) => console.log("fetchMovies fulfilled:", payload))
+        .catch((err) => console.error("fetchMovies error:", err));
+    }
+  }, [dispatch, genresLoaded, movies]);
 
   window.onscroll = () => {
     setIsScrolled(window.pageYOffset === 0 ? false : true);
@@ -30,7 +51,10 @@ export default function Netflix() {
             <img src={MovieLogo} alt="Movie Logo" />
           </div>
           <div className="buttons flex">
-            <button className="flex j-center a-center">
+            <button
+              className="flex j-center a-center"
+              onClick={() => navigate("/player")}
+            >
               <FaPlay /> Play
             </button>
             <button className="flex j-center a-center">

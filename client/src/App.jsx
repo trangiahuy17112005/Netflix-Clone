@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Signin from "./pages/Signin";
 import Signup from "./pages/Signup";
 import Netflix from "./pages/Netflix";
+import Player from "./pages/Player";
 
 export default function App() {
   return (
