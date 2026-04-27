@@ -1,20 +1,72 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
+import axios from "axios";
+import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import styled from "styled-components";
 import {
+  FaMinus,
   FaPlayCircle,
   FaPlus,
   FaThumbsDown,
   FaThumbsUp,
   FaChevronDown,
 } from "react-icons/fa";
+import { firebaseAuth } from "../utils/firebase-config";
+import { removeMovieFromLiked } from "../store";
 
 const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/w500";
 
-export default function Card({ movieData }) {
+export default function Card({ movieData, isLiked = false }) {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const [isSaving, setIsSaving] = useState(false);
+  const [liked, setLiked] = useState(isLiked);
   const openPlayer = () => navigate("/player");
   const stopAction = (event) => event.stopPropagation();
+
+  useEffect(() => {
+    setLiked(isLiked);
+  }, [isLiked]);
+
+  const handleAddMovie = async (event) => {
+    event.stopPropagation();
+
+    const email = firebaseAuth.currentUser?.email;
+    if (!email || isSaving) return;
+
+    try {
+      setIsSaving(true);
+      const {
+        data: { movies },
+      } = await axios.post("http://localhost:5000/api/user/add", {
+        email,
+        data: movieData,
+      });
+
+      setLiked(movies?.some((movie) => movie.id === movieData.id) ?? true);
+    } catch (error) {
+      console.error("Failed to add movie to liked list:", error);
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const handleRemoveMovie = async (event) => {
+    event.stopPropagation();
+
+    const email = firebaseAuth.currentUser?.email;
+    if (!email || isSaving) return;
+
+    try {
+      setIsSaving(true);
+      await dispatch(removeMovieFromLiked({ movieId: movieData.id, email })).unwrap();
+      setLiked(false);
+    } catch (error) {
+      console.error("Failed to remove movie from liked list:", error);
+    } finally {
+      setIsSaving(false);
+    }
+  };
 
   return (
     <Container onClick={openPlayer}>
@@ -37,8 +89,13 @@ export default function Card({ movieData }) {
             <button type="button" onClick={stopAction}>
               <FaThumbsDown />
             </button>
-            <button type="button" onClick={stopAction}>
-              <FaPlus />
+            <button
+              type="button"
+              onClick={liked ? handleRemoveMovie : handleAddMovie}
+              disabled={isSaving}
+              className={liked ? "liked" : ""}
+            >
+              {liked ? <FaMinus /> : <FaPlus />}
             </button>
             <button className="more" type="button" onClick={stopAction}>
               <FaChevronDown />
@@ -168,6 +225,15 @@ const Container = styled.article`
     svg {
       font-size: 1.9rem;
     }
+  }
+
+  .controls .liked {
+    color: #e50914;
+  }
+
+  .controls button:disabled {
+    opacity: 0.65;
+    cursor: wait;
   }
 
   .controls .more {

@@ -8,6 +8,7 @@ import { API_KEY, TMDB_BASE_URL } from "../utils/constants";
 
 const initialState = {
   movies: [],
+  likedMovies: [],
   genresLoaded: false,
   genres: [],
   genreType: null,
@@ -121,10 +122,10 @@ const NetflixSlice = createSlice({
       state.movies = action.payload;
     });
     builder.addCase(getUsersLikedMovies.fulfilled, (state, action) => {
-      state.movies = action.payload;
+      state.likedMovies = action.payload;
     });
     builder.addCase(removeMovieFromLiked.fulfilled, (state, action) => {
-      state.movies = action.payload;
+      state.likedMovies = action.payload;
     });
   },
 });
