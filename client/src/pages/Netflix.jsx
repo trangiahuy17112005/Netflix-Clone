@@ -16,21 +16,22 @@ export default function Netflix() {
   const [isScrolled, setIsScrolled] = useState(false);
   const dispatch = useDispatch();
   const genresLoaded = useSelector((state) => state.netflix.genresLoaded);
+  const genreType = useSelector((state) => state.netflix.genreType);
   const movies = useSelector((state) => state.netflix.movies);
   const navigate = useNavigate();
 
   useEffect(() => {
-    dispatch(getGenres());
+    dispatch(getGenres("movie"));
   }, [dispatch]);
 
   useEffect(() => {
-    if (genresLoaded && (!movies || movies.length === 0)) {
+    if (genresLoaded && genreType === "movie" && (!movies || movies.length === 0)) {
       dispatch(fetchMovies({ type: "movie" }))
         .unwrap()
         .then((payload) => console.log("fetchMovies fulfilled:", payload))
         .catch((err) => console.error("fetchMovies error:", err));
     }
-  }, [dispatch, genresLoaded, movies]);
+  }, [dispatch, genreType, genresLoaded, movies]);
 
   window.onscroll = () => {
     setIsScrolled(window.pageYOffset === 0 ? false : true);

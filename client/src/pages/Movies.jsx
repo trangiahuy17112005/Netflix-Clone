@@ -15,19 +15,20 @@ function MoviePage() {
   const movies = useSelector((state) => state.netflix.movies);
   const genres = useSelector((state) => state.netflix.genres);
   const genresLoaded = useSelector((state) => state.netflix.genresLoaded);
+  const genreType = useSelector((state) => state.netflix.genreType);
 
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
   useEffect(() => {
-    dispatch(getGenres());
+    dispatch(getGenres("movie"));
   }, [dispatch]);
 
   useEffect(() => {
-    if (genresLoaded) {
+    if (genresLoaded && genreType === "movie") {
       dispatch(fetchMovies({ type: "movie" }));
     }
-  }, [dispatch, genresLoaded]);
+  }, [dispatch, genreType, genresLoaded]);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(firebaseAuth, (currentUser) => {

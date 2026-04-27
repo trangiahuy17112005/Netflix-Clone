@@ -10,14 +10,18 @@ const initialState = {
   movies: [],
   genresLoaded: false,
   genres: [],
+  genreType: null,
 };
 
-export const getGenres = createAsyncThunk("netflix/genres", async () => {
+export const getGenres = createAsyncThunk(
+  "netflix/genres",
+  async (type = "movie") => {
   const {
     data: { genres },
-  } = await axios.get(`${TMDB_BASE_URL}/genre/movie/list?api_key=${API_KEY}`);
-  return genres;
-});
+  } = await axios.get(`${TMDB_BASE_URL}/genre/${type}/list?api_key=${API_KEY}`);
+    return { genres, type };
+  }
+);
 
 const createArrayFromRawData = (array, moviesArray, genres) => {
   array.forEach((movie) => {
@@ -102,8 +106,12 @@ const NetflixSlice = createSlice({
   name: "Netflix",
   initialState,
   extraReducers: (builder) => {
+    builder.addCase(getGenres.pending, (state) => {
+      state.genresLoaded = false;
+    });
     builder.addCase(getGenres.fulfilled, (state, action) => {
-      state.genres = action.payload;
+      state.genres = action.payload.genres;
+      state.genreType = action.payload.type;
       state.genresLoaded = true;
     });
     builder.addCase(fetchMovies.fulfilled, (state, action) => {
