@@ -66,7 +66,7 @@ export default function Netflix() {
           </div>
         </div>
       </div>
-      <Slider movies={movies} />
+      <Slider movies={movies} offsetFromHero />
     </Container>
   );
 }

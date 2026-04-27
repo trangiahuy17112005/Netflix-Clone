@@ -2,7 +2,7 @@ import React, { useMemo } from "react";
 import styled from "styled-components";
 import CardSlider from "./CardSlider";
 
-function Slider({ movies = [] }) {
+function Slider({ movies = [], offsetFromHero = false }) {
   const sliderSections = useMemo(
     () => [
       { title: "Trending Now", data: movies.slice(0, 10) },
@@ -16,7 +16,7 @@ function Slider({ movies = [] }) {
   );
 
   return (
-    <Container>
+    <Container $offsetFromHero={offsetFromHero}>
       {sliderSections.map(({ title, data }) => (
         <CardSlider key={title} title={title} data={data} />
       ))}
@@ -29,7 +29,7 @@ export default React.memo(Slider);
 const Container = styled.div`
   background: #141414;
   color: white;
-  margin-top: -6rem;
+  margin-top: ${({ $offsetFromHero }) => ($offsetFromHero ? "-6rem" : "0")};
   padding-bottom: 4rem;
   position: relative;
   z-index: 2;

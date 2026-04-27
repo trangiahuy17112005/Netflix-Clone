@@ -4,6 +4,7 @@ import Signin from "./pages/Signin";
 import Signup from "./pages/Signup";
 import Netflix from "./pages/Netflix";
 import Player from "./pages/Player";
+import Movies from "./pages/Movies";
 
 export default function App() {
   return (
@@ -13,6 +14,7 @@ export default function App() {
         <Route path="/login" element={<Signin />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/player" element={<Player />} />
+        <Route path="/movies" element={<Movies />} />
         <Route path="/" element={<Netflix />} />
       </Routes>
     </BrowserRouter>
